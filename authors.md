@@ -11,12 +11,12 @@ Source:
 [`DESCRIPTION`](https://github.com/joeroe/tempora/blob/main/DESCRIPTION)
 
 Roe J (2026). *tempora: Chronological Intervals and Temporal Relations*.
-R package version 0.0.0.9000, <https://tempora.joeroe.io>.
+R package version 0.1.0, <https://tempora.joeroe.io>.
 
     @Manual{,
       title = {tempora: Chronological Intervals and Temporal Relations},
       author = {Joe Roe},
       year = {2026},
-      note = {R package version 0.0.0.9000},
+      note = {R package version 0.1.0},
       url = {https://tempora.joeroe.io},
     }
