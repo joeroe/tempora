@@ -6,7 +6,7 @@
 \alias{tempo-package}
 \title{tempo: Chronological Intervals and Temporal Relations}
 \description{
-Provides a formal representation of intervals between two points in time (periods) and the potential logical relations between them. Intervals can be constructed from numeric dates or dates in a labelled era. Functions are provided for calculating durations, unions, intersections and differences, and for testing the potential logical relations between them, following the typology of Levy (2025) \doi{10.1111/arcm.13080}.
+Provides a formal representation of intervals between two points in time (periods) and the potential logical relations between them. Intervals can be constructed from numeric dates or dates in a labelled era. Functions are provided for calculating durations, unions, intersections and differences, and for testing temporal relations between them, following the typology of Levy (2025) \doi{10.1111/arcm.13080}.
 }
 \seealso{
 Useful links:

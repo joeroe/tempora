@@ -7,8 +7,8 @@ Description: Provides a formal representation of intervals between two
     points in time (periods) and the potential logical relations between
     them. Intervals can be constructed from numeric dates or dates in a
     labelled era. Functions are provided for calculating durations,
-    unions, intersections and differences, and for testing the potential
-    logical relations between them, following the typology of Levy (2025)
+    unions, intersections and differences, and for testing temporal relations 
+    between them, following the typology of Levy (2025)
     <doi:10.1111/arcm.13080>.
 License: MIT + file LICENSE
 URL: https://tempo.joeroe.io, https://github.com/joeroe/tempo
