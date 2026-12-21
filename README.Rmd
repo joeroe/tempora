@@ -27,7 +27,13 @@ knitr::opts_chunk$set(
 
 ## Installation
 
-You can install the development version of tempo from GitHub with the [pak](https://pak.r-lib.org/) package:
+You can install the latest release of tempo [from CRAN](https://cran.r-project.org/package=tempo) with:
+
+``` r
+install.packages("tempo")
+```
+
+Or the development version from GitHub with the [pak](https://pak.r-lib.org/) package:
 
 ``` r
 pak::pak("joeroe/tempo")
