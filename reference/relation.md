@@ -73,5 +73,5 @@ meets_def <- relation("meets")
 str(meets_def)
 #> tmp_rltn [1:1] 
 #> $ meets: tmp_prdc [1:1] end_of(x) == start_of(y)
-#> @ ptype: tmp_prdc [1:0] 
+#> @ ptype: tmp_prdc [0] 
 ```

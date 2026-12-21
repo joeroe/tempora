@@ -44,3 +44,17 @@ representing the union, intersection or difference of all the intervals
 passed to `...`. `intv_union()` and `intv_intersection()` always return
 a vector of length 1. `intv_difference()` can return more elements,
 representing a disjoint interval.
+
+## Examples
+
+``` r
+x <- interval(10, 30)
+y <- interval(20, 50)
+
+intv_union(x, y)
+#> <interval[1]>
+#> [1] 10–50
+intv_intersection(x, y)
+#> <interval[1]>
+#> [1] 20–30
+```

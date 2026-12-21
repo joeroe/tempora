@@ -6,7 +6,15 @@ them in R.
 
 ## Installation
 
-You can install the development version of tempo from GitHub with the
+You can install the latest release of tempo [from
+CRAN](https://cran.r-project.org/package=tempo) with:
+
+``` r
+
+install.packages("tempo")
+```
+
+Or the development version from GitHub with the
 [pak](https://pak.r-lib.org/) package:
 
 ``` r
@@ -21,10 +29,6 @@ Create intervals from numeric start and end dates:
 ``` r
 
 library("tempo")
-#> Loading required package: era
-#> Loading required package: rlang
-#> Loading required package: vctrs
-#> Loading required package: zeallot
 
 intv1 <- interval(1500, 1900)
 intv2 <- interval(1800, 1950)
