@@ -192,7 +192,7 @@ Allen, J. F. 1983. “Maintaining Knowledge about Temporal Intervals.”
 
 Holst, M. K. 2001. “Formalizing Fact and Fiction in Four Dimensions: A
 Relational Description of Temporal Structures in Settlements.” In
-*Computing Archaeology for Understanding the Past*.
+*Computing Archaeology for Understanding the Past*. Archaeopress.
 
 Holst, M. K. 2004. “Complicated Relations and Blind Dating: Formal
 Analysis of Relative Chronological Structures.” In *Tools for
