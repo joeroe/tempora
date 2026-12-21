@@ -9,15 +9,15 @@ interval.
 ``` r
 intv_duration(x)
 
-# S3 method for class 'tempo_interval_numeric'
+# S3 method for class 'tempora_interval_numeric'
 intv_duration(x)
 
-# S3 method for class 'tempo_interval_era_yr'
+# S3 method for class 'tempora_interval_era_yr'
 intv_duration(x)
 
 intv_seq(x, ...)
 
-# S3 method for class 'tempo_interval'
+# S3 method for class 'tempora_interval'
 seq(x, ...)
 ```
 
@@ -26,7 +26,7 @@ seq(x, ...)
 - x:
 
   A temporal interval vector (see
-  [`interval()`](https://tempo.joeroe.io/reference/interval.md)).
+  [`interval()`](https://tempora.joeroe.io/reference/interval.md)).
 
 - ...:
 

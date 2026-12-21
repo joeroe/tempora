@@ -49,7 +49,7 @@ is_interval(x)
 
 ## Value
 
-`interval()` returns an object with S3 class `"tempo_interval"`,
+`interval()` returns an object with S3 class `"tempora_interval"`,
 representing a vector of temporal intervals.
 
 `is_interval()` returns a logical value.

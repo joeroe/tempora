@@ -17,7 +17,7 @@ intv_end(x)
 - x:
 
   A temporal interval vector (see
-  [`interval()`](https://tempo.joeroe.io/reference/interval.md)).
+  [`interval()`](https://tempora.joeroe.io/reference/interval.md)).
 
 ## Value
 

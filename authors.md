@@ -8,15 +8,15 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/joeroe/tempo/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/joeroe/tempora/blob/main/DESCRIPTION)
 
-Roe J (2026). *tempo: Chronological Intervals and Temporal Relations*. R
-package version 0.0.0.9000, <https://tempo.joeroe.io>.
+Roe J (2026). *tempora: Chronological Intervals and Temporal Relations*.
+R package version 0.0.0.9000, <https://tempora.joeroe.io>.
 
     @Manual{,
-      title = {tempo: Chronological Intervals and Temporal Relations},
+      title = {tempora: Chronological Intervals and Temporal Relations},
       author = {Joe Roe},
       year = {2026},
       note = {R package version 0.0.0.9000},
-      url = {https://tempo.joeroe.io},
+      url = {https://tempora.joeroe.io},
     }

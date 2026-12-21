@@ -50,28 +50,28 @@ relation_names()
 
 # Get a single relation definition
 relation("meets")
-#> <tempo_relation[1]>
+#> <tempora_relation[1]>
 #> $meets
-#> <tempo_predicate[1]>
+#> <tempora_predicate[1]>
 #> [1] end_of(x) == start_of(y)
 #> 
 
 # Get multiple relations
 relation(c("meets", "contemporary_with"))
-#> <tempo_relation[2]>
+#> <tempora_relation[2]>
 #> $meets
-#> <tempo_predicate[1]>
+#> <tempora_predicate[1]>
 #> [1] end_of(x) == start_of(y)
 #> 
 #> $contemporary_with
-#> <tempo_predicate[2]>
+#> <tempora_predicate[2]>
 #> [1] end_of(x) >= start_of(y) start_of(x) <= end_of(y)
 #> 
 
 # Inspect the structure
 meets_def <- relation("meets")
 str(meets_def)
-#> tmp_rltn [1:1] 
-#> $ meets: tmp_prdc [1:1] end_of(x) == start_of(y)
-#> @ ptype: tmp_prdc [0] 
+#> tmpr_rlt [1:1] 
+#> $ meets: tmpr_prd [1:1] end_of(x) == start_of(y)
+#> @ ptype: tmpr_prd [0] 
 ```

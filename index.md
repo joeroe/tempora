@@ -1,17 +1,17 @@
-# tempo
+# tempora
 
-**tempo** provides a formal representation of intervals between two
+**tempora** provides a formal representation of intervals between two
 points in time (periods) and the potential logical relations between
 them in R.
 
 ## Installation
 
-You can install the latest release of tempo [from
-CRAN](https://cran.r-project.org/package=tempo) with:
+You can install the latest release of tempora [from
+CRAN](https://cran.r-project.org/package=tempora) with:
 
 ``` r
 
-install.packages("tempo")
+install.packages("tempora")
 ```
 
 Or the development version from GitHub with the
@@ -19,7 +19,7 @@ Or the development version from GitHub with the
 
 ``` r
 
-pak::pak("joeroe/tempo")
+pak::pak("joeroe/tempora")
 ```
 
 ## Usage
@@ -28,7 +28,7 @@ Create intervals from numeric start and end dates:
 
 ``` r
 
-library("tempo")
+library("tempora")
 
 intv1 <- interval(1500, 1900)
 intv2 <- interval(1800, 1950)
@@ -51,9 +51,9 @@ contemporary_with(intv1, intv2)
 #> [1] TRUE
 ```
 
-tempo supports fifteen types of temporal relations following Levy’s
+tempora supports fifteen types of temporal relations following Levy’s
 typology (Levy et al. 2021; Levy 2025). See
-[`?relations`](https://tempo.joeroe.io/reference/relations.md) for a
+[`?relations`](https://tempora.joeroe.io/reference/relations.md) for a
 list.
 
 By default, comparison of start and end points is inclusive (i.e. using

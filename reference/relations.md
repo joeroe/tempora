@@ -64,8 +64,9 @@ equal_to(x, y, strict = FALSE)
 - x, y:
 
   Pair(s) of periods to test the relation between. Can be
-  [`interval()`](https://tempo.joeroe.io/reference/interval.md) objects,
-  two-element numeric vectors, or lists of two-element numeric vectors.
+  [`interval()`](https://tempora.joeroe.io/reference/interval.md)
+  objects, two-element numeric vectors, or lists of two-element numeric
+  vectors.
 
 - strict:
 
