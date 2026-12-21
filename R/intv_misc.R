@@ -31,13 +31,13 @@ intv_duration <- function(x) {
 
 #' @rdname intv_duration
 #' @export
-intv_duration.tempo_interval_numeric <- function(x) {
+intv_duration.tempora_interval_numeric <- function(x) {
   intv_end(x) - intv_start(x)
 }
 
 #' @rdname intv_duration
 #' @export
-intv_duration.tempo_interval_era_yr <- function(x) {
+intv_duration.tempora_interval_era_yr <- function(x) {
   yr_difference(intv_end(x), intv_start(x))
 }
 
@@ -49,14 +49,14 @@ intv_seq <- function(x, ...) {
 
 #' @rdname intv_duration
 #' @export
-seq.tempo_interval <- function(x, ...) {
+seq.tempora_interval <- function(x, ...) {
   if (vec_size(x) > 1) {
     abort(
       c(
         "no method `seq` for interval vectors with length > 1",
         i = "Use `intv_seq()` instead"
       ),
-      class = "tempo_no_method"
+      class = "tempora_no_method"
     )
   }
 

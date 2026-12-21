@@ -9,8 +9,8 @@ start_of <- function(x) {
 
 #' @noRd
 #' @keywords internal
-#' @exportS3Method start_of tempo_interval
-start_of.tempo_interval <- function(x) {
+#' @exportS3Method start_of tempora_interval
+start_of.tempora_interval <- function(x) {
   intv_start(x)
 }
 
@@ -35,9 +35,9 @@ start_of.default <- function(x) {
   abort(
     c(
       "`start_of()` is not defined for this type of input.",
-      i = "Supported types: tempo_interval, numeric, list."
+      i = "Supported types: tempora_interval, numeric, list."
     ),
-    class = "tempo_invalid_argument"
+    class = "tempora_invalid_argument"
   )
 }
 
@@ -49,8 +49,8 @@ end_of <- function(x) {
 
 #' @noRd
 #' @keywords internal
-#' @exportS3Method end_of tempo_interval
-end_of.tempo_interval <- function(x) {
+#' @exportS3Method end_of tempora_interval
+end_of.tempora_interval <- function(x) {
   intv_end(x)
 }
 
@@ -75,8 +75,8 @@ end_of.default <- function(x) {
   abort(
     c(
       "`end_of()` is not defined for this type of input.",
-      i = "Supported types: tempo_interval, numeric, list."
+      i = "Supported types: tempora_interval, numeric, list."
     ),
-    class = "tempo_invalid_argument"
+    class = "tempora_invalid_argument"
   )
 }

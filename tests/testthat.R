@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(tempo)
+library(tempora)
 
-test_check("tempo")
+test_check("tempora")

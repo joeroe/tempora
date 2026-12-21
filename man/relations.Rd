@@ -95,7 +95,7 @@ Logical vector the same length as \code{x} and \code{y}.
 }
 \description{
 These functions test for the logical relation between two periods according
-to Levy's typology \insertCite{LevyEtAl2021,Levy2025}{tempo}.
+to Levy's typology \insertCite{LevyEtAl2021,Levy2025}{tempora}.
 }
 \examples{
 period1 <- c(1500, 1900)

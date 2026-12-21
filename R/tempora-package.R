@@ -9,26 +9,26 @@ NULL
 #'
 #' @import era
 #' @keywords internal
-#' @name tempo-era
+#' @name tempora-era
 NULL
 
 #' Internal rlang methods
 #'
 #' @import rlang
 #' @keywords internal
-#' @name tempo-rlang
+#' @name tempora-rlang
 NULL
 
 #' Internal vctrs methods
 #'
 #' @import vctrs
 #' @keywords internal
-#' @name tempo-vctrs
+#' @name tempora-vctrs
 NULL
 
 #' Internal zeallot methods
 #'
 #' @import zeallot
 #' @keywords internal
-#' @name tempo-zeallot
+#' @name tempora-zeallot
 NULL

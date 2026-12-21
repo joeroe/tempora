@@ -1,4 +1,4 @@
-Package: tempo
+Package: tempora
 Title: Chronological Intervals and Temporal Relations
 Version: 0.0.0.9000
 Authors@R: person("Joe", "Roe", email = "joeroe@archaeo.dev",
@@ -11,8 +11,8 @@ Description: Provides a formal representation of intervals between two
     between them, following the typology of Levy (2025)
     <doi:10.1111/arcm.13080>.
 License: MIT + file LICENSE
-URL: https://tempo.joeroe.io, https://github.com/joeroe/tempo
-BugReports: https://github.com/joeroe/tempo/issues
+URL: https://tempora.joeroe.io, https://github.com/joeroe/tempora
+BugReports: https://github.com/joeroe/tempora/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports:

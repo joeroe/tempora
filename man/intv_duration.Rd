@@ -2,21 +2,21 @@
 % Please edit documentation in R/intv_misc.R
 \name{intv_duration}
 \alias{intv_duration}
-\alias{intv_duration.tempo_interval_numeric}
-\alias{intv_duration.tempo_interval_era_yr}
+\alias{intv_duration.tempora_interval_numeric}
+\alias{intv_duration.tempora_interval_era_yr}
 \alias{intv_seq}
-\alias{seq.tempo_interval}
+\alias{seq.tempora_interval}
 \title{Interval durations}
 \usage{
 intv_duration(x)
 
-\method{intv_duration}{tempo_interval_numeric}(x)
+\method{intv_duration}{tempora_interval_numeric}(x)
 
-\method{intv_duration}{tempo_interval_era_yr}(x)
+\method{intv_duration}{tempora_interval_era_yr}(x)
 
 intv_seq(x, ...)
 
-\method{seq}{tempo_interval}(x, ...)
+\method{seq}{tempora_interval}(x, ...)
 }
 \arguments{
 \item{x}{A temporal interval vector (see \code{\link[=interval]{interval()}}).}

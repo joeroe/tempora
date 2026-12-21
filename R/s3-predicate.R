@@ -8,7 +8,7 @@
 new_predicate <- function(lhs, op, rhs) {
   new_rcrd(
     fields = list(lhs = lhs, op = op, rhs = rhs),
-    class = "tempo_predicate"
+    class = "tempora_predicate"
   )
 }
 
@@ -20,7 +20,7 @@ parse_predicate <- function(expr) {
   if (!rlang::is_call(expr) || length(expr) != 3) {
     abort(
       "Predicate must be a comparison expression.",
-      class = "tempo_invalid_argument"
+      class = "tempora_invalid_argument"
     )
   }
 
@@ -45,7 +45,7 @@ validate_boundary_call <- function(expr) {
         "Boundary must be a call to start_of() or end_of().",
         x = sprintf("Got %s.", deparse(expr))
       ),
-      class = "tempo_invalid_argument"
+      class = "tempora_invalid_argument"
     )
   }
 
@@ -56,7 +56,7 @@ validate_boundary_call <- function(expr) {
         "Boundary must be a call to start_of() or end_of().",
         x = sprintf("Got %s().", fn_name)
       ),
-      class = "tempo_invalid_argument"
+      class = "tempora_invalid_argument"
     )
   }
 
@@ -68,7 +68,7 @@ validate_boundary_call <- function(expr) {
         "Boundary operand must be a symbol (x or y).",
         x = sprintf("Got %s.", deparse(operand))
       ),
-      class = "tempo_invalid_argument"
+      class = "tempora_invalid_argument"
     )
   }
 }
@@ -146,8 +146,8 @@ rewrite_to_strict <- function(op) {
 
 #' @noRd
 #' @keywords internal
-#' @exportS3Method format tempo_predicate
-format.tempo_predicate <- function(x, ...) {
+#' @exportS3Method format tempora_predicate
+format.tempora_predicate <- function(x, ...) {
   if (length(x) == 0) {
     return(character())
   }

@@ -17,8 +17,8 @@
 #' @param ... Arguments passed to methods.
 #'
 #' @return
-#' `interval()` returns an object with S3 class `"tempo_interval"`, representing
-#' a vector of temporal intervals.
+#' `interval()` returns an object with S3 class `"tempora_interval"`,
+#' representing a vector of temporal intervals.
 #'
 #' @export
 #'
@@ -40,7 +40,7 @@ interval <- function(start, end = start, ...) {
 interval.numeric <- function(start, end = start, era = NULL, ...) {
   if (is.null(era)) {
     c(start, end) %<-% vec_recycle_common(start, end)
-    intv <- new_interval(start, end, subclass = "tempo_interval_numeric")
+    intv <- new_interval(start, end, subclass = "tempora_interval_numeric")
     validate_interval(intv)
   } else {
     interval.era_yr(yr(start, era), yr(end, era), era)
@@ -58,7 +58,7 @@ interval.default <- function(start, end = start, ...) {
       "No method for `interval()` with this type of input.",
       i = "Supported types: numeric, era::yr."
     ),
-    class = "tempo_invalid_argument"
+    class = "tempora_invalid_argument"
   )
 }
 
@@ -70,7 +70,7 @@ interval.era_yr <- function(start, end = start, era = NULL, ...) {
     c(start, end) %<-% lapply(list(start, end), yr_transform, era = era)
   }
   end <- yr_transform(end, yr_era(start))
-  intv <- new_interval(start, end, subclass = "tempo_interval_era_yr")
+  intv <- new_interval(start, end, subclass = "tempora_interval_era_yr")
   validate_interval(intv)
 }
 
@@ -88,7 +88,7 @@ new_interval <- function(start = numeric(), end = numeric(),
       start = start,
       end = end
     ),
-    class = c(subclass, "tempo_interval")
+    class = c(subclass, "tempora_interval")
   )
 }
 
@@ -100,13 +100,13 @@ validate_interval <- function(x) {
 
 #' @noRd
 #' @keywords internal
-#' @exportS3Method validate_interval tempo_interval_numeric
-validate_interval.tempo_interval_numeric <- function(x) {
+#' @exportS3Method validate_interval tempora_interval_numeric
+validate_interval.tempora_interval_numeric <- function(x) {
   validate_na_pairing(x)
   if (!all(intv_start(x) <= intv_end(x), na.rm = TRUE)) {
     abort(
       "`start` must be less than or equal to `end`.",
-      class = "tempo_invalid_interval"
+      class = "tempora_invalid_interval"
     )
   }
   x
@@ -114,13 +114,13 @@ validate_interval.tempo_interval_numeric <- function(x) {
 
 #' @noRd
 #' @keywords internal
-#' @exportS3Method validate_interval tempo_interval_era_yr
-validate_interval.tempo_interval_era_yr <- function(x) {
+#' @exportS3Method validate_interval tempora_interval_era_yr
+validate_interval.tempora_interval_era_yr <- function(x) {
   validate_na_pairing(x)
   if (any(yr_later_than(intv_start(x), intv_end(x)), na.rm = TRUE)) {
     abort(
       "`start` must be chronologically before or equal to `end`.",
-      class = "tempo_invalid_interval"
+      class = "tempora_invalid_interval"
     )
   }
   x
@@ -135,7 +135,7 @@ validate_na_pairing <- function(x) {
         "NA values in `start` must be matched by NA values in `end`",
         "and vice versa."
       ),
-      class = "tempo_invalid_interval"
+      class = "tempora_invalid_interval"
     )
   }
 }
@@ -145,7 +145,7 @@ validate_na_pairing <- function(x) {
 #' @export
 #' @rdname interval
 is_interval <- function(x) {
-  inherits(x, "tempo_interval")
+  inherits(x, "tempora_interval")
 }
 
 
@@ -154,7 +154,7 @@ is_interval <- function(x) {
 #
 
 #' @export
-format.tempo_interval <- function(x, ...) {
+format.tempora_interval <- function(x, ...) {
   starts <- field(x, "start")
   ends <- field(x, "end")
 
@@ -165,7 +165,7 @@ format.tempo_interval <- function(x, ...) {
 }
 
 #' @export
-format.tempo_interval_era_yr <- function(x, ...) {
+format.tempora_interval_era_yr <- function(x, ...) {
   starts <- field(x, "start")
   ends <- field(x, "end")
 
@@ -187,22 +187,22 @@ format.tempo_interval_era_yr <- function(x, ...) {
 }
 
 #' @export
-vec_ptype_abbr.tempo_interval <- function(x, ...) "intv"
+vec_ptype_abbr.tempora_interval <- function(x, ...) "intv"
 
 #' @export
-vec_ptype_abbr.tempo_interval_numeric <- function(x, ...) "intv"
+vec_ptype_abbr.tempora_interval_numeric <- function(x, ...) "intv"
 
 #' @export
-vec_ptype_abbr.tempo_interval_era_yr <- function(x, ...) "intv"
+vec_ptype_abbr.tempora_interval_era_yr <- function(x, ...) "intv"
 
 #' @export
-vec_ptype_full.tempo_interval <- function(x, ...) "interval"
+vec_ptype_full.tempora_interval <- function(x, ...) "interval"
 
 #' @export
-vec_ptype_full.tempo_interval_numeric <- function(x, ...) "interval"
+vec_ptype_full.tempora_interval_numeric <- function(x, ...) "interval"
 
 #' @export
-vec_ptype_full.tempo_interval_era_yr <- function(x, ...) "interval"
+vec_ptype_full.tempora_interval_era_yr <- function(x, ...) "interval"
 
 
 #

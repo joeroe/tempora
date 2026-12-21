@@ -29,23 +29,23 @@ intv_union <- function(...) {
 
 #' @rdname intv_sets
 #' @export
-intv_union.tempo_interval_numeric <- function(...) {
+intv_union.tempora_interval_numeric <- function(...) {
   intervals <- c(...)
   new_interval(
     min(intv_start(intervals)),
     max(intv_end(intervals)),
-    subclass = "tempo_interval_numeric"
+    subclass = "tempora_interval_numeric"
   )
 }
 
 #' @rdname intv_sets
 #' @export
-intv_union.tempo_interval_era_yr <- function(...) {
+intv_union.tempora_interval_era_yr <- function(...) {
   intervals <- c(...)
   new_interval(
     yr_earliest(intv_start(intervals)),
     yr_latest(intv_end(intervals)),
-    subclass = "tempo_interval_era_yr"
+    subclass = "tempora_interval_era_yr"
   )
 }
 
@@ -58,23 +58,23 @@ intv_intersection <- function(...) {
 
 #' @rdname intv_sets
 #' @export
-intv_intersection.tempo_interval_numeric <- function(...) {
+intv_intersection.tempora_interval_numeric <- function(...) {
   intervals <- c(...)
   new_interval(
     max(intv_start(intervals)),
     min(intv_end(intervals)),
-    subclass = "tempo_interval_numeric"
+    subclass = "tempora_interval_numeric"
   )
 }
 
 #' @rdname intv_sets
 #' @export
-intv_intersection.tempo_interval_era_yr <- function(...) {
+intv_intersection.tempora_interval_era_yr <- function(...) {
   intervals <- c(...)
   new_interval(
     yr_latest(intv_start(intervals)),
     yr_earliest(intv_end(intervals)),
-    subclass = "tempo_interval_era_yr"
+    subclass = "tempora_interval_era_yr"
   )
 }
 
@@ -87,12 +87,12 @@ intv_difference <- function(...) {
 
 #' @rdname intv_sets
 #' @export
-intv_difference.tempo_interval_numeric <- function(...) {
+intv_difference.tempora_interval_numeric <- function(...) {
   abort("`intv_difference()` is not yet implemented!")
 }
 
 #' @rdname intv_sets
 #' @export
-intv_difference.tempo_interval_era_yr <- function(...) {
+intv_difference.tempora_interval_era_yr <- function(...) {
   abort("`intv_difference()` is not yet implemented!")
 }

@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# tempo
+# tempora
 
 <!-- badges: start -->
 
@@ -9,30 +9,30 @@
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![CRAN
-status](https://www.r-pkg.org/badges/version/tempo)](https://CRAN.R-project.org/package=tempo)
-[![R-CMD-check](https://github.com/joeroe/tempo/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/joeroe/tempo/actions/workflows/R-CMD-check.yaml)
+status](https://www.r-pkg.org/badges/version/tempora)](https://CRAN.R-project.org/package=tempora)
+[![R-CMD-check](https://github.com/joeroe/tempora/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/joeroe/tempora/actions/workflows/R-CMD-check.yaml)
 [![Test
-coverage](https://codecov.io/gh/joeroe/tempo/graph/badge.svg)](https://app.codecov.io/gh/joeroe/tempo)
+coverage](https://codecov.io/gh/joeroe/tempora/graph/badge.svg)](https://app.codecov.io/gh/joeroe/tempora)
 <!-- badges: end -->
 
-**tempo** provides a formal representation of intervals between two
+**tempora** provides a formal representation of intervals between two
 points in time (periods) and the potential logical relations between
 them in R.
 
 ## Installation
 
-You can install the latest release of tempo [from
-CRAN](https://cran.r-project.org/package=tempo) with:
+You can install the latest release of tempora [from
+CRAN](https://cran.r-project.org/package=tempora) with:
 
 ``` r
-install.packages("tempo")
+install.packages("tempora")
 ```
 
 Or the development version from GitHub with the
 [pak](https://pak.r-lib.org/) package:
 
 ``` r
-pak::pak("joeroe/tempo")
+pak::pak("joeroe/tempora")
 ```
 
 ## Usage
@@ -40,7 +40,7 @@ pak::pak("joeroe/tempo")
 Create intervals from numeric start and end dates:
 
 ``` r
-library("tempo")
+library("tempora")
 
 intv1 <- interval(1500, 1900)
 intv2 <- interval(1800, 1950)
@@ -61,7 +61,7 @@ contemporary_with(intv1, intv2)
 #> [1] TRUE
 ```
 
-tempo supports fifteen types of temporal relations following Levy’s
+tempora supports fifteen types of temporal relations following Levy’s
 typology (Levy et al. 2021; Levy 2025). See `?relations` for a list.
 
 By default, comparison of start and end points is inclusive (i.e. using

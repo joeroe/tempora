@@ -33,8 +33,8 @@ using \code{\link[era:yr_transform]{era::yr_transform()}}, if possible.}
 \item{x}{Object to test.}
 }
 \value{
-\code{interval()} returns an object with S3 class \code{"tempo_interval"}, representing
-a vector of temporal intervals.
+\code{interval()} returns an object with S3 class \code{"tempora_interval"},
+representing a vector of temporal intervals.
 
 \code{is_interval()} returns a logical value.
 }

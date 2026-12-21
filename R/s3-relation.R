@@ -30,7 +30,7 @@ new_relation <- function(...) {
       new_list_of(
         list(new_predicate(list(), list(), list())),
         ptype = new_predicate(list(), list(), list()),
-        class = "tempo_relation"
+        class = "tempora_relation"
       )
     )
   }
@@ -46,7 +46,7 @@ new_relation <- function(...) {
           "Argument lengths must be 1 or equal to the maximum length.",
           x = sprintf("Got length %d with max length %d.", length(arg_list), max_len)
         ),
-        class = "tempo_invalid_argument"
+        class = "tempora_invalid_argument"
       )
     }
   })
@@ -71,11 +71,11 @@ new_relation <- function(...) {
     }
   })
 
-  # Create tempo_relation vector
+  # Create tempora_relation vector
   result <- new_list_of(
     relations,
     ptype = new_predicate(list(), list(), list()),
-    class = "tempo_relation"
+    class = "tempora_relation"
   )
 
   result
@@ -119,7 +119,7 @@ relation <- function(name) {
   if (!is.character(name)) {
     abort(
       "`name` must be a character vector.",
-      class = "tempo_invalid_argument"
+      class = "tempora_invalid_argument"
     )
   }
 
@@ -136,7 +136,7 @@ relation <- function(name) {
         x = paste(name[missing], collapse = ", "),
         i = paste("Available relations:", paste(relation_names(), collapse = ", "))
       ),
-      class = "tempo_invalid_argument"
+      class = "tempora_invalid_argument"
     )
   }
 
@@ -152,11 +152,11 @@ relation <- function(name) {
 #' @export
 relation_names <- function() {
   # Find all objects ending in "_relation" in the package namespace
-  env <- asNamespace("tempo")
+  env <- asNamespace("tempora")
   all_objects <- ls(env, pattern = "_relation$")
   
-  # Exclude infrastructure functions (new_relation, evaluate_relation, format.tempo_relation)
-  infrastructure <- c("new_relation", "evaluate_relation", "format.tempo_relation")
+  # Exclude infrastructure functions (new_relation, evaluate_relation, format.tempora_relation)
+  infrastructure <- c("new_relation", "evaluate_relation", "format.tempora_relation")
   relation_objects <- setdiff(all_objects, infrastructure)
   
   # Strip the "_relation" suffix
@@ -200,7 +200,7 @@ evaluate_relation <- function(relation, x, y, strict = FALSE) {
     # but handle it for completeness
     abort(
       "Cannot evaluate multiple relations at once.",
-      class = "tempo_invalid_argument"
+      class = "tempora_invalid_argument"
     )
   }
 }
@@ -209,8 +209,8 @@ evaluate_relation <- function(relation, x, y, strict = FALSE) {
 
 #' @noRd
 #' @keywords internal
-#' @exportS3Method format tempo_relation
-format.tempo_relation <- function(x, ...) {
+#' @exportS3Method format tempora_relation
+format.tempora_relation <- function(x, ...) {
   relation_names <- names(x)
   if (!is.null(relation_names)) {
     return(relation_names)

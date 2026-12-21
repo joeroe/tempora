@@ -15,11 +15,11 @@ knitr::opts_chunk$set(
 )
 ```
 
-**tempo** provides a formal representation of intervals between two points in time (periods) and the logical relations between them.
+**tempora** provides a formal representation of intervals between two points in time (periods) and the logical relations between them.
 
 Intervals are a foundational concept in chronological modelling across archaeology and other fields. 
 Although R has several ways to represent spans of time (e.g. `Date` and `POSIXct`), these are based on the Gregorian calendar and are unsuited to non-Gregorian or deep-time applications. 
-tempo instead represents intervals as vectors of start and end points on arbitrary time scales.
+tempora instead represents intervals as vectors of start and end points on arbitrary time scales.
 It is based on [vctrs](https://vctrs.r-lib.org), so the resulting S3 class is stable in data frames and tibbles, prints in a readable format, and behaves predictably in tidyverse workflows.
 Optionally, the calendar era of year-based time scales can be explicitly specified via the [*era* package](https://era.joeroe.io), providing calendar-aware chronological operations.
 
@@ -30,7 +30,7 @@ The package implements the typology developed by @LevyEtAl2021 and @Levy2025, wh
 This vignette introduces the main features of the package: constructing and inspecting temporal intervals, performing set operations on them, and testing the logical relations between them.
 
 ```{r setup}
-library("tempo")
+library("tempora")
 ```
 
 ## Temporal intervals
@@ -83,7 +83,7 @@ intv_intersection(a, b)
 
 ## Temporal relations
 
-A temporal relation is a mathematical object describing the relationship between two temporal intervals, defined as a formal function of the intervals' four endpoints (the start and end of each). They avoid the ambiguities of natural language descriptions — for example, statements about whether two phases were "contemporary" can be read in several different ways, whereas a formal relation has a single, precise meaning. In chronological modelling they serve as an exact vocabulary, enabling computational analysis and consistent comparison of chronological claims across studies. The remainder of this section introduces the typology of such relations implemented in tempo @LevyEtAl2021; @Levy2025.
+A temporal relation is a mathematical object describing the relationship between two temporal intervals, defined as a formal function of the intervals' four endpoints (the start and end of each). They avoid the ambiguities of natural language descriptions — for example, statements about whether two phases were "contemporary" can be read in several different ways, whereas a formal relation has a single, precise meaning. In chronological modelling they serve as an exact vocabulary, enabling computational analysis and consistent comparison of chronological claims across studies. The remainder of this section introduces the typology of such relations implemented in tempora @LevyEtAl2021; @Levy2025.
 
 All relation functions share the signature `fn(x, y, strict = FALSE)` and accept `interval` objects, two-element numeric vectors, or lists of two-element numeric vectors.
 
@@ -105,7 +105,7 @@ contemporary_with(intv1, intv3, strict = TRUE)
 
 The package provides 24 functions for testing temporal relations, listed in the table below in the order of Levy's typology.
 
-| Type | Relation | tempo function | Definition |
+| Type | Relation | tempora function | Definition |
 |------|----------|----------------|------------|
 | Start–end order | Starts before or at end of | `starts_before_end_of()` | beg(x) ≤ end(y) |
 | Start–end order | Ends after or at start of | `ends_after_start_of()` | end(x) ≥ beg(y) |

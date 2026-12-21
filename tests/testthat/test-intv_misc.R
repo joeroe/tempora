@@ -40,12 +40,12 @@ test_that("intv_seq() returns list of correct length for empty intervals", {
   expect_length(result, 0)
 })
 
-test_that("seq.tempo_interval works for length-1 intervals", {
+test_that("seq.tempora_interval works for length-1 intervals", {
   intv <- interval(0, 10)
   expect_equal(seq(intv, by = 5), seq(0, 10, by = 5))
 })
 
-test_that("seq.tempo_interval errors for length > 1", {
+test_that("seq.tempora_interval errors for length > 1", {
   intv <- interval(c(0, 10), c(10, 20))
-  expect_error(seq(intv), class = "tempo_no_method")
+  expect_error(seq(intv), class = "tempora_no_method")
 })

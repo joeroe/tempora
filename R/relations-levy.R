@@ -7,7 +7,7 @@ utils::globalVariables(c("x", "y"))
 #' Temporal relations
 #'
 #' These functions test for the logical relation between two periods according
-#' to Levy's typology \insertCite{LevyEtAl2021,Levy2025}{tempo}.
+#' to Levy's typology \insertCite{LevyEtAl2021,Levy2025}{tempora}.
 #'
 #' @param x,y Pair(s) of periods to test the relation between. Can be
 #'   [interval()] objects, two-element numeric vectors, or lists of two-element
