@@ -12,6 +12,12 @@
 #' elements, representing a disjoint interval.
 #'
 #' @name intv_sets
+#' @examples
+#' x <- interval(10, 30)
+#' y <- interval(20, 50)
+#'
+#' intv_union(x, y)
+#' intv_intersection(x, y)
 NULL
 
 #' @rdname intv_sets

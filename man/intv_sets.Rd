@@ -44,3 +44,10 @@ elements, representing a disjoint interval.
 Calculate the union, intersection or difference of vectors of temporal
 intervals.
 }
+\examples{
+x <- interval(10, 30)
+y <- interval(20, 50)
+
+intv_union(x, y)
+intv_intersection(x, y)
+}
