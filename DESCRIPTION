@@ -1,6 +1,6 @@
 Package: tempora
 Title: Chronological Intervals and Temporal Relations
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: person("Joe", "Roe", email = "joeroe@archaeo.dev",
     role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0002-1011-1244"))
 Description: Provides a formal representation of intervals between two

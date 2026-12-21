@@ -1,3 +1,3 @@
-# tempora (development version)
+# tempora 0.1.0
 
 * Initial CRAN submission.
