@@ -15,7 +15,7 @@ Split the work into two pull requests, delivered in this order:
    durations, sequences, set operations and relations with thorough tests.
 
 PR 1 was implemented on `era-relations` and its commit `007e341` has been
-merged into `taq-tpq`. PR 2 will continue on `taq-tpq`, reusing the merged
+merged into `taq-tpq`. PR 2 is implemented on `taq-tpq`, reusing the merged
 relation-comparator implementation without duplication.
 
 Both PRs follow the package workflow: documentation first, tests before
@@ -40,9 +40,10 @@ modify tests or documentation, and clean `devtools::check()` and
   - `before()` and its archaeological alias `ante_quem()`;
   - `after()` and its archaeological alias `post_quem()`;
   - `eternity()` for the wholly unbounded interval.
-- Format unbounded bounds using the plain-English phrases **“start of time”**
-  and **“end of time”**, not mathematical infinity symbols. The displayed
-  phrases are independent of era direction.
+- Format lower-unbounded intervals as **“before ...”**, upper-unbounded
+  intervals as **“after ...”**, and wholly unbounded intervals as
+  **“eternity”**. Do not expose mathematical infinity symbols or raw `Inf`
+  sentinels in formatted output.
 - Do not add open/closed endpoint metadata or separate TPQ/TAQ S3 subclasses.
 
 ---
@@ -186,6 +187,9 @@ Completed verification:
 
 # PR 2: Add first-class unbounded intervals
 
+**Status: implemented.** All five constructors, unbounded interval operations,
+plain-English formatting, documentation and tests are complete on `taq-tpq`.
+
 ## Public API
 
 Add `R/unbounded.R` with five exported constructors:
@@ -236,19 +240,21 @@ Constructor rules:
 
 ### Plain-English formatting
 
-Format infinite bounds according to their chronological position:
+Format unbounded intervals as chronological descriptions rather than pairs of
+bounds:
 
 | Object | Formatted value |
 | --- | --- |
-| `before(1000)` | `start of time–1000` |
-| `after(1000)` | `1000–end of time` |
-| `eternity()` | `start of time–end of time` |
-| `before(1000, "BP")` | `start of time–1000 BP` |
-| `after(1000, "BP")` | `1000–end of time BP` |
-| `eternity("BP")` | `start of time–end of time BP` |
+| `before(1000)` | `before 1000` |
+| `after(1000)` | `after 1000` |
+| `eternity()` | `eternity` |
+| `before(1000, "CE")` | `before 1000 CE` |
+| `after(1000, "BP")` | `after 1000 BP` |
+| `eternity("BP")` | `eternity BP` |
 
-The existing en dash and single trailing era label remain unchanged. Do not use
-`Inf`, `-Inf`, `∞` or `-∞` in formatted interval output.
+Finite intervals retain the existing en-dash representation. Era-backed
+unbounded intervals retain a single trailing era label. Do not use `Inf`,
+`-Inf`, `∞` or `-∞` in formatted interval output.
 
 `intv_start()` and `intv_end()` continue returning the stored numeric or
 `era_yr` values, including the era-dependent `Inf` signs. The plain-English
@@ -256,8 +262,8 @@ phrases are a presentation concern only.
 
 Because validated intervals permit an infinite start only towards the
 chronological past and an infinite end only towards the chronological future,
-formatting can select the phrase from the bound's position without examining
-era direction.
+formatting can select `before`, `after` or `eternity` from which bounds are
+infinite without examining era direction.
 
 ### Boundary and missing-data behaviour
 
@@ -346,7 +352,7 @@ Cover all five public constructors:
 11. Supplying a different era transforms the finite bound and selects the
     correct infinity signs.
 12. `eternity()` selects correct signs and retains the era in CE, BCE and BP.
-13. Formatting uses “start of time” and “end of time” exactly, for numeric and
+13. Formatting uses `before`, `after` and `eternity` exactly, for numeric and
     era-backed intervals and regardless of era direction.
 14. Formatted output never exposes an infinity sign or raw `Inf` sentinel.
 15. Typed missing bounds produce paired-`NA` missing intervals.
@@ -369,8 +375,8 @@ Add core representation tests:
 - Integer-backed and double/infinite-backed intervals can be sliced and
   combined with `c()` and `vec_c()`.
 - Combination preserves classes, applicable names and endpoint values.
-- `format()` produces `start of time–end of time` for wholly unbounded
-  intervals.
+- `format()` produces `eternity` for wholly unbounded numeric intervals and
+  appends the era label for era-backed intervals.
 - Missing intervals continue to format as `NA`.
 
 ### C. `tests/testthat/test-intv_misc.R`
@@ -482,8 +488,9 @@ complete. The sub-agent must not modify the tests or documentation.
 - Normalise numeric endpoint fields to double so integer-backed finite
   intervals and double/infinite-backed intervals combine cleanly.
 - Reject degenerate infinite points in numeric and era-backed validators.
-- Add bound-formatting helpers that replace infinite starts with “start of
-  time” and infinite ends with “end of time”.
+- Add interval-formatting helpers that describe lower-unbounded intervals as
+  `before`, upper-unbounded intervals as `after`, and wholly unbounded
+  intervals as `eternity`.
 - Preserve finite formatting, missing formatting and raw accessor values.
 
 ### 3. `R/intv_misc.R`
@@ -517,18 +524,22 @@ complete. The sub-agent must not modify the tests or documentation.
 
 ## PR 2 verification
 
-- Confirm that PR 1 is merged into `taq-tpq` and that PR 2 contains no duplicate
-  comparator implementation.
-- Confirm that formatted output uses only “start of time” and “end of time”
-  for unbounded bounds, never mathematical infinity symbols or raw `Inf`.
-- Confirm that `eternity()` is tested and documented for numeric,
-  forward-counted and backwards-counted eras.
-- Confirm that no unmatched-`NA` alias or open/closed endpoint model has been
-  introduced.
-- Delegate `devtools::check()` and `lintr::lint_package()` to a sub-agent.
-- Fix reported issues and repeat until both pass cleanly.
-- Verify the generated constructor reference and vignette examples before
-  submitting the PR.
+Completed verification:
+
+- PR 1 is merged into `taq-tpq`; PR 2 reuses its comparator without duplication.
+- Formatted output uses `before`, `after` and `eternity`, never mathematical
+  infinity symbols or raw `Inf` sentinels.
+- `eternity()` is tested and documented for numeric, forward-counted and
+  backwards-counted eras.
+- No unmatched-`NA` alias or open/closed endpoint model was introduced.
+- `devtools::test()` passes with 534 tests and no failures, warnings or skips.
+- `devtools::check()` passes with zero errors, warnings or notes.
+- `pkgdown::check_pkgdown()` reports no problems.
+- `lintr::lint_package()` introduces no new findings. The total fell from 344
+  baseline findings to 320 because targeted suppression of the existing static
+  `object_usage_linter` false-positive pattern also covered some older lines.
+- `NAMESPACE`, `man/unbounded.Rd`, affected reference pages, `_pkgdown.yml` and
+  the vignette were regenerated or updated.
 
 ## Explicitly out of scope
 
