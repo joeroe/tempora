@@ -14,8 +14,9 @@ Split the work into two pull requests, delivered in this order:
    constructors; and cover construction, formatting, vector operations,
    durations, sequences, set operations and relations with thorough tests.
 
-PR 1 should be merged first. PR 2 should then be based on the updated `main`,
-so that it contains no duplicate relation-comparator implementation.
+PR 1 was implemented on `era-relations` and its commit `007e341` has been
+merged into `taq-tpq`. PR 2 will continue on `taq-tpq`, reusing the merged
+relation-comparator implementation without duplication.
 
 Both PRs follow the package workflow: documentation first, tests before
 implementation, implementation delegated to a sub-agent without permission to
@@ -48,13 +49,16 @@ modify tests or documentation, and clean `devtools::check()` and
 
 # PR 1: Fix relation comparison for backwards-counted eras
 
+**Status: complete.** Commit `007e341` (`Fix relations with backwards-counted
+eras`) was merged into `taq-tpq` as a fast-forward merge.
+
 ## Problem and intended change
 
 The relation definitions in `R/relations-levy.R` are comparisons of
-chronological endpoints. `evaluate_predicate()` currently applies base R
-operators directly to the extracted values (`R/s3-predicate.R:114-131`). This
-works for numeric endpoints and forward-counted eras, but raw numeric ordering
-is reversed in backwards-counted eras.
+chronological endpoints. Before this fix, `evaluate_predicate()` applied base R
+operators directly to the extracted values. This worked for numeric endpoints
+and forward-counted eras, but raw numeric ordering is reversed in
+backwards-counted eras.
 
 For example:
 
@@ -66,7 +70,7 @@ ends_before_start_of(x, y)
 ```
 
 The result should be `TRUE`: `x` ends at 1100 BCE and `y` starts at 1000 BCE.
-The current evaluator instead effectively calculates `1100 <= 1000`, returning
+The previous evaluator instead effectively calculated `1100 <= 1000`, returning
 `FALSE`.
 
 The interval constructor already handles era direction with
@@ -89,11 +93,13 @@ For two `era_yr` boundaries, map operators to existing **era** functions:
 | `>` | `yr_later_than(x, y)` |
 | `>=` | `yr_not_earlier_than(x, y)` |
 | `==` | Transform `y` to `yr_era(x)`, then compare for equality |
+| `!=` | Transform `y` to `yr_era(x)`, then compare for inequality |
 
 This preserves era harmonisation, vector recycling, missing-value propagation
-and era-direction handling supplied by **era**. Transforming before equality
-also allows equivalent finite intervals expressed in different eras to compare
-equal.
+and era-direction handling supplied by **era**. Transforming before equality and
+inequality also allows equivalent finite intervals expressed in different eras
+to compare equal. Mixed numeric and era-backed boundary comparisons raise
+`tempora_invalid_argument`.
 
 Do not change:
 
@@ -163,12 +169,18 @@ constructors introduced in PR 2.
 
 ## PR 1 verification and scope check
 
-- Confirm that the diff contains no unbounded-constructor, interval-validation,
+Completed verification:
+
+- The change contains no unbounded-constructor, interval-validation,
   formatting, duration, sequence or set-operation changes.
-- Confirm that all new relation examples use finite bounds.
-- Delegate `devtools::check()` and `lintr::lint_package()` to a sub-agent.
-- Fix reported issues and repeat until both pass cleanly.
-- Submit and merge this PR before starting the implementation portion of PR 2.
+- All new relation examples use finite bounds.
+- `devtools::test()` passes with 290 tests and no failures, warnings or skips.
+- `devtools::check()` passes with zero errors, warnings or notes.
+- `lintr::lint_package()` introduces no new findings. The 344 findings in the
+  pre-existing package baseline remain unchanged.
+- `PLAN.md` is excluded from package builds through `.Rbuildignore`.
+- Commit `007e341` on `era-relations` was merged into `taq-tpq`; unbounded work
+  can now proceed on this branch.
 
 ---
 
@@ -505,8 +517,8 @@ complete. The sub-agent must not modify the tests or documentation.
 
 ## PR 2 verification
 
-- Confirm that PR 1 is merged and that PR 2 contains no duplicate comparator
-  implementation.
+- Confirm that PR 1 is merged into `taq-tpq` and that PR 2 contains no duplicate
+  comparator implementation.
 - Confirm that formatted output uses only “start of time” and “end of time”
   for unbounded bounds, never mathematical infinity symbols or raw `Inf`.
 - Confirm that `eternity()` is tested and documented for numeric,
