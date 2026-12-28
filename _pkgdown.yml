@@ -11,6 +11,11 @@ reference:
   desc: "Functions for working with spans of time"
 - contents:
   - interval
+  - before
+  - after
+  - ante_quem
+  - post_quem
+  - eternity
   - starts_with("intv_")
 - title: "Temporal relations"
   desc: "Functions for testing the logical relations between temporal intervals"

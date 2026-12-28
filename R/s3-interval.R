@@ -6,10 +6,25 @@
 #' @description
 #' The `interval` class represents the interval between two points in time.
 #'
+#' @details
+#' Infinite endpoints represent unbounded intervals. For numeric intervals and
+#' forward-counted eras, `start = -Inf` represents an unbounded past and
+#' `end = Inf` an unbounded future. These signs reverse in backwards-counted
+#' eras such as BCE and BP because `start` and `end` are chronological, not
+#' numeric minima and maxima. `interval(-Inf, Inf)` represents all time.
+#' Infinite point intervals such as `interval(-Inf, -Inf)` are not valid. See
+#' [before()], [after()] and [eternity()] for era-aware convenience
+#' constructors.
+#'
+#' Infinite endpoints are distinct from missing endpoints. `NA` values must
+#' still occur in pairs and represent a missing interval; unmatched `NA` values
+#' are not interpreted as unbounded bounds.
+#'
 #' @param start,end Vectors specifying the earliest and latest points in each
-#'   interval, respectively. Can be numeric or [era::yr()] vectors. Unequal
-#'   length vectors are recycled to their common length (if possible) using the
-#'   rules described in [vctrs::vec_recycle_common()].
+#'   interval, respectively. Can be numeric or [era::yr()] vectors. Infinite
+#'   values represent unbounded bounds. Unequal length vectors are recycled to
+#'   their common length (if possible) using the rules described in
+#'   [vctrs::vec_recycle_common()].
 #'
 #' @param era Optional era label or [era::era()] object specifying the era of
 #'   the interval. If this differs from `start` or `end`, they are harmonised
@@ -31,6 +46,11 @@
 #'
 #' # Shorthand: numeric inputs with era
 #' interval(1000, 1500, "CE")
+#'
+#' # Unbounded intervals
+#' interval(-Inf, 1000)
+#' interval(1000, Inf)
+#' interval(-Inf, Inf)
 interval <- function(start, end = start, ...) {
   UseMethod("interval")
 }
@@ -40,6 +60,10 @@ interval <- function(start, end = start, ...) {
 interval.numeric <- function(start, end = start, era = NULL, ...) {
   if (is.null(era)) {
     c(start, end) %<-% vec_recycle_common(start, end)
+    # nolint start: object_usage_linter.
+    start <- vec_cast(start, double())
+    end <- vec_cast(end, double())
+    # nolint end: object_usage_linter.
     intv <- new_interval(start, end, subclass = "tempora_interval_numeric")
     validate_interval(intv)
   } else {
@@ -103,6 +127,7 @@ validate_interval <- function(x) {
 #' @exportS3Method validate_interval tempora_interval_numeric
 validate_interval.tempora_interval_numeric <- function(x) {
   validate_na_pairing(x)
+  validate_infinite_points(x)
   if (!all(intv_start(x) <= intv_end(x), na.rm = TRUE)) {
     abort(
       "`start` must be less than or equal to `end`.",
@@ -117,6 +142,7 @@ validate_interval.tempora_interval_numeric <- function(x) {
 #' @exportS3Method validate_interval tempora_interval_era_yr
 validate_interval.tempora_interval_era_yr <- function(x) {
   validate_na_pairing(x)
+  validate_infinite_points(x)
   if (any(yr_later_than(intv_start(x), intv_end(x)), na.rm = TRUE)) {
     abort(
       "`start` must be chronologically before or equal to `end`.",
@@ -125,6 +151,20 @@ validate_interval.tempora_interval_era_yr <- function(x) {
   }
   x
 }
+
+# nolint start: object_usage_linter.
+validate_infinite_points <- function(x) {
+  starts <- vec_data(intv_start(x))
+  ends <- vec_data(intv_end(x))
+  infinite_points <- is.infinite(starts) & starts == ends
+  if (any(infinite_points, na.rm = TRUE)) {
+    abort(
+      "Infinite `start` and `end` values must not be equal.",
+      class = "tempora_invalid_interval"
+    )
+  }
+}
+# nolint end: object_usage_linter.
 
 #' @noRd
 #' @keywords internal
@@ -153,36 +193,42 @@ is_interval <- function(x) {
 # Printing
 #
 
+# nolint start: object_usage_linter.
 #' @export
 format.tempora_interval <- function(x, ...) {
-  starts <- field(x, "start")
-  ends <- field(x, "end")
-
-  out <- paste0(starts, "\u2013", ends)
-  out[is.na(starts) | is.na(ends)] <- NA
-
-  out
+  format_interval_bounds(field(x, "start"), field(x, "end"))
 }
 
 #' @export
 format.tempora_interval_era_yr <- function(x, ...) {
   starts <- field(x, "start")
-  ends <- field(x, "end")
+  format_interval_bounds(
+    vec_data(starts),
+    vec_data(field(x, "end")),
+    era_label(yr_era(starts))
+  )
+}
+# nolint end: object_usage_linter.
 
-  # Extract numeric values
-  start_nums <- vec_data(starts)
-  end_nums <- vec_data(ends)
+format_interval_bounds <- function(starts, ends, era_label = NULL) {
+  out <- paste0(starts, "\u2013", ends)
+  start_unbounded <- is.infinite(starts)
+  end_unbounded <- is.infinite(ends)
 
-  # Format as "start–end"
-  out <- paste0(start_nums, "\u2013", end_nums)
+  out[start_unbounded & !end_unbounded] <- paste(
+    "before",
+    ends[start_unbounded & !end_unbounded]
+  )
+  out[!start_unbounded & end_unbounded] <- paste(
+    "after",
+    starts[!start_unbounded & end_unbounded]
+  )
+  out[start_unbounded & end_unbounded] <- "eternity"
 
-  # Append era label once
-  era_lbl <- era_label(yr_era(starts))
-  out <- paste0(out, " ", era_lbl)
-
-  # Handle NA values
-  out[is.na(starts) | is.na(ends)] <- NA
-
+  if (!is.null(era_label)) {
+    out <- paste0(out, " ", era_label)
+  }
+  out[is.na(starts) | is.na(ends)] <- NA_character_
   out
 }
 
@@ -213,7 +259,8 @@ vec_ptype_full.tempora_interval_era_yr <- function(x, ...) "interval"
 #'
 #' `intv_start()` and `intv_end()` extract the bounds of a temporal interval
 #' vector. The *start* is the chronologically earliest point of each interval;
-#' the *end* is the chronologically latest point.
+#' the *end* is the chronologically latest point. Unbounded bounds are returned
+#' as `Inf` or `-Inf`, with signs appropriate to the bound's era.
 #'
 #' @param x A temporal interval vector (see [interval()]).
 #'

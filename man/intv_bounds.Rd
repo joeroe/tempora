@@ -20,7 +20,8 @@ A vector the same length as \code{x}, of the same type as the bounds
 \description{
 \code{intv_start()} and \code{intv_end()} extract the bounds of a temporal interval
 vector. The \emph{start} is the chronologically earliest point of each interval;
-the \emph{end} is the chronologically latest point.
+the \emph{end} is the chronologically latest point. Unbounded bounds are returned
+as \code{Inf} or \code{-Inf}, with signs appropriate to the bound's era.
 }
 \examples{
 x <- interval(c(10, 20), c(30, 40))

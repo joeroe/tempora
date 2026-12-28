@@ -34,8 +34,15 @@ yr-backed intervals), one per interval.
 \code{intv_duration()} calculates the duration of each temporal interval.
 \code{intv_seq()} generates sequences of values within each temporal interval.
 }
+\details{
+Unbounded intervals have infinite duration. Sequences cannot be generated
+within unbounded intervals: \code{intv_seq()} and \code{seq()} raise an error with
+class \code{tempora_unbounded_interval} if any interval has an infinite endpoint.
+}
 \examples{
 x <- interval(c(10, 20), c(30, 40))
 intv_duration(x)
 intv_seq(x, by = 5)
+
+intv_duration(eternity())
 }

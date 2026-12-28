@@ -55,6 +55,30 @@ interval(era::yr(c(100, 200), "BP"), era::yr(c(50, 100), "BP"))
 
 See the [era package vignette](https://era.joeroe.io/articles/era.html) for details on working with calendar eras.
 
+### Unbounded intervals
+
+Unbounded intervals represent chronological constraints with no earliest or latest limit.
+Use `before()` (or its archaeological alias `ante_quem()`) for a terminus ante quem, and `after()` (or `post_quem()`) for a terminus post quem:
+
+```{r eg-unbounded}
+before(1000)
+ante_quem(1200, "BCE")
+after(1000)
+post_quem(1000, "BP")
+```
+
+The constructors understand the counting direction of calendar eras and print unbounded intervals as plain-English chronological constraints.
+`eternity()` constructs an interval unbounded in both directions:
+
+```{r eg-eternity}
+eternity()
+eternity("BP")
+```
+
+The equivalent direct numeric constructors are `interval(-Inf, 1000)`, `interval(1000, Inf)` and `interval(-Inf, Inf)`.
+Infinite endpoints are distinct from `NA`, which continues to represent missing data.
+The convenience constructors also handle backwards-counted eras, where the signs of the stored infinite endpoints are reversed.
+
 Making the era explicitly is especially useful for backwards counted like BC(E) or Before Present, allowing for chronologically-aware arithmetic.
 For example, `intv_duration()` takes into account the counting direction when calculating the length of each interval:
 

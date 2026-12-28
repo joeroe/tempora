@@ -177,3 +177,98 @@ test_that("format.tempora_interval_era_yr() handles NA", {
   intv <- interval(yr(c(100, NA), "BP"), yr(c(50, NA), "BP"))
   expect_equal(format(intv), c("100\u201350 BP", NA))
 })
+
+# Unbounded intervals ------------------------------------------------------
+
+test_that("interval() constructs numeric unbounded intervals", {
+  intv <- interval(c(-Inf, 0, -Inf, NA_real_), c(0, Inf, Inf, NA_real_))
+
+  expect_s3_class(intv, "tempora_interval_numeric")
+  expect_equal(intv_start(intv), c(-Inf, 0, -Inf, NA_real_))
+  expect_equal(intv_end(intv), c(0, Inf, Inf, NA_real_))
+  expect_equal(format(intv), c("before 0", "after 0", "eternity", NA))
+})
+
+test_that("interval() constructs era-backed unbounded intervals", {
+  forward <- interval(-Inf, Inf, "CE")
+  backward <- interval(Inf, -Inf, "BP")
+
+  expect_equal(intv_start(forward), yr(-Inf, "CE"))
+  expect_equal(intv_end(forward), yr(Inf, "CE"))
+  expect_equal(intv_start(backward), yr(Inf, "BP"))
+  expect_equal(intv_end(backward), yr(-Inf, "BP"))
+  expect_equal(format(forward), "eternity CE")
+  expect_equal(format(backward), "eternity BP")
+})
+
+test_that("interval() rejects infinite points with tempora_invalid_interval", {
+  expect_error(interval(-Inf, -Inf), class = "tempora_invalid_interval")
+  expect_error(interval(Inf, Inf), class = "tempora_invalid_interval")
+  expect_error(
+    interval(yr(-Inf, "CE"), yr(-Inf, "CE")),
+    class = "tempora_invalid_interval"
+  )
+  expect_error(
+    interval(yr(Inf, "CE"), yr(Inf, "CE")),
+    class = "tempora_invalid_interval"
+  )
+  expect_error(
+    interval(yr(-Inf, "BP"), yr(-Inf, "BP")),
+    class = "tempora_invalid_interval"
+  )
+  expect_error(
+    interval(yr(Inf, "BP"), yr(Inf, "BP")),
+    class = "tempora_invalid_interval"
+  )
+})
+
+test_that("interval() continues to construct finite points", {
+  expect_equal(intv_duration(interval(10, 10)), 0)
+  expect_equal(intv_duration(interval(1000, 1000, "BP")), 0)
+})
+
+test_that("interval() harmonises numeric field types for combination", {
+  intv <- interval(1L, 2L)
+
+  expect_type(intv_start(intv), "double")
+  expect_type(intv_end(intv), "double")
+})
+
+test_that("unbounded intervals combine with integer-backed intervals", {
+  combined <- c(
+    interval(1L, 2L),
+    interval(-Inf, 0),
+    interval(0, Inf)
+  )
+  expected <- interval(c(1, -Inf, 0), c(2, 0, Inf))
+
+  expect_equal(combined, expected)
+  expect_equal(vec_c(interval(1L, 2L), interval(-Inf, 0)), expected[1:2])
+  expect_equal(combined[2:3], expected[2:3])
+})
+
+test_that("era-backed unbounded intervals combine", {
+  combined <- c(before(1000, "BP"), after(900, "BP"), eternity("BP"))
+  expected <- interval(
+    yr(c(Inf, 900, Inf), "BP"),
+    yr(c(1000, -Inf, -Inf), "BP")
+  )
+
+  expect_equal(combined, expected)
+})
+
+test_that("era transformation preserves unbounded sides", {
+  intv <- interval(-Inf, 1000, "CE")
+  transformed <- interval(
+    yr_transform(intv_start(intv), era("BP")),
+    yr_transform(intv_end(intv), era("BP"))
+  )
+
+  expect_equal(intv_start(transformed), yr(Inf, "BP"))
+  expect_equal(intv_end(transformed), yr_transform(yr(1000, "CE"), era("BP")))
+  expect_equal(format(transformed), paste(
+    "before",
+    vec_data(intv_end(transformed)),
+    "BP"
+  ))
+})
