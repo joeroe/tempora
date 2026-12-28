@@ -4,6 +4,7 @@
 ^\.lintr$
 ^AGENTS.md$
 ^PLAN$
+^PLAN\.md$
 ^TODO$
 ^_pkgdown\.yml$
 ^docs$
