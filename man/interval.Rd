@@ -20,9 +20,10 @@ is_interval(x)
 }
 \arguments{
 \item{start, end}{Vectors specifying the earliest and latest points in each
-interval, respectively. Can be numeric or \code{\link[era:yr]{era::yr()}} vectors. Unequal
-length vectors are recycled to their common length (if possible) using the
-rules described in \code{\link[vctrs:vec_recycle_common]{vctrs::vec_recycle_common()}}.}
+interval, respectively. Can be numeric or \code{\link[era:yr]{era::yr()}} vectors. Infinite
+values represent unbounded bounds. Unequal length vectors are recycled to
+their common length (if possible) using the rules described in
+\code{\link[vctrs:vec_recycle_common]{vctrs::vec_recycle_common()}}.}
 
 \item{...}{Arguments passed to methods.}
 
@@ -41,6 +42,20 @@ representing a vector of temporal intervals.
 \description{
 The \code{interval} class represents the interval between two points in time.
 }
+\details{
+Infinite endpoints represent unbounded intervals. For numeric intervals and
+forward-counted eras, \code{start = -Inf} represents an unbounded past and
+\code{end = Inf} an unbounded future. These signs reverse in backwards-counted
+eras such as BCE and BP because \code{start} and \code{end} are chronological, not
+numeric minima and maxima. \code{interval(-Inf, Inf)} represents all time. Infinite
+point intervals such as \code{interval(-Inf, -Inf)} are not valid. See
+\code{\link[=before]{before()}}, \code{\link[=after]{after()}} and \code{\link[=eternity]{eternity()}} for era-aware convenience
+constructors.
+
+Infinite endpoints are distinct from missing endpoints. \code{NA} values must
+still occur in pairs and represent a missing interval; unmatched \code{NA} values
+are not interpreted as unbounded bounds.
+}
 \examples{
 # Numeric intervals
 interval(c(10, 20, 30), c(20, 30, 40))
@@ -50,4 +65,9 @@ interval(era::yr(c(100, 200), "BP"), era::yr(c(50, 100), "BP"))
 
 # Shorthand: numeric inputs with era
 interval(1000, 1500, "CE")
+
+# Unbounded intervals
+interval(-Inf, 1000)
+interval(1000, Inf)
+interval(-Inf, Inf)
 }
