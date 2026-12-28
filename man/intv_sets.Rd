@@ -44,10 +44,21 @@ elements, representing a disjoint interval.
 Calculate the union, intersection or difference of vectors of temporal
 intervals.
 }
+\details{
+\code{intv_union()} returns the bounding interval of all inputs and
+\code{intv_intersection()} returns their common overlap; both support unbounded
+intervals. Intersecting disjoint intervals raises an error with class
+\code{tempora_empty_intersection}. Calling \code{intv_union()} or \code{intv_intersection()}
+with no interval elements raises \code{tempora_invalid_argument} rather than
+manufacturing infinite extrema from an empty input.
+}
 \examples{
 x <- interval(10, 30)
 y <- interval(20, 50)
 
 intv_union(x, y)
 intv_intersection(x, y)
+
+intv_union(before(20), after(30))
+intv_intersection(before(30), after(20))
 }
