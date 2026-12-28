@@ -172,3 +172,87 @@ test_that("rewrite_to_strict() rewrites ordering operators only", {
   expect_equal(rewrite_to_strict(quote(`==`)), quote(`==`))
   expect_equal(rewrite_to_strict(quote(`!=`)), quote(`!=`))
 })
+
+# Unbounded boundaries -----------------------------------------------------
+
+expected_later_comparisons <- c(
+  `<` = FALSE,
+  `<=` = FALSE,
+  `>` = TRUE,
+  `>=` = TRUE,
+  `==` = FALSE,
+  `!=` = TRUE
+)
+
+test_that("compare_boundaries() compares infinite numeric boundaries", {
+  expect_equal(
+    evaluate_predicate_comparisons(-Inf, 0),
+    expected_earlier_comparisons
+  )
+  expect_equal(
+    evaluate_predicate_comparisons(Inf, 0),
+    expected_later_comparisons
+  )
+  expect_equal(
+    evaluate_predicate_comparisons(-Inf, -Inf),
+    expected_equal_comparisons
+  )
+  expect_equal(
+    evaluate_predicate_comparisons(Inf, Inf),
+    expected_equal_comparisons
+  )
+})
+
+test_that("compare_boundaries() compares infinite forward-era boundaries", {
+  expect_equal(
+    evaluate_predicate_comparisons(yr(-Inf, "CE"), yr(1000, "CE")),
+    expected_earlier_comparisons
+  )
+  expect_equal(
+    evaluate_predicate_comparisons(yr(Inf, "CE"), yr(1000, "CE")),
+    expected_later_comparisons
+  )
+})
+
+test_that("compare_boundaries() compares infinite backwards-era boundaries", {
+  expect_equal(
+    evaluate_predicate_comparisons(yr(Inf, "BCE"), yr(1000, "BCE")),
+    expected_earlier_comparisons
+  )
+  expect_equal(
+    evaluate_predicate_comparisons(yr(-Inf, "BCE"), yr(1000, "BCE")),
+    expected_later_comparisons
+  )
+  expect_equal(
+    evaluate_predicate_comparisons(yr(Inf, "BP"), yr(1000, "BP")),
+    expected_earlier_comparisons
+  )
+  expect_equal(
+    evaluate_predicate_comparisons(yr(-Inf, "BP"), yr(1000, "BP")),
+    expected_later_comparisons
+  )
+})
+
+test_that("compare_boundaries() harmonises infinite boundaries across eras", {
+  past_ce <- yr(-Inf, "CE")
+  future_ce <- yr(Inf, "CE")
+  past_bp <- yr_transform(past_ce, era("BP"))
+  future_bp <- yr_transform(future_ce, era("BP"))
+
+  expect_equal(
+    evaluate_predicate_comparisons(past_ce, past_bp),
+    expected_equal_comparisons
+  )
+  expect_equal(
+    evaluate_predicate_comparisons(future_ce, future_bp),
+    expected_equal_comparisons
+  )
+})
+
+test_that("compare_boundaries() separates infinite and missing bounds", {
+  x <- yr(c(-Inf, NA), "CE")
+  y <- yr(c(-Inf, -Inf), "CE")
+
+  expect_equal(compare_boundaries(x, y, quote(`==`)), c(TRUE, NA))
+  expect_equal(compare_boundaries(x, y, quote(`<=`)), c(TRUE, NA))
+})

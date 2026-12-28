@@ -102,6 +102,12 @@ to Levy's typology \insertCite{LevyEtAl2021,Levy2025}{tempora}.
 Boundaries in \code{\link[era:yr]{era::yr()}} vectors are compared chronologically, with the
 right-hand boundary transformed to the era of the left-hand boundary if
 necessary. This accounts for backwards-counted eras such as BCE and BP.
+
+Relations are also defined for unbounded intervals by applying the same
+endpoint formulas to infinite bounds. Consequently, shared unbounded bounds
+compare equal: two intervals unbounded towards the past satisfy
+\code{starts_with()}, and two intervals unbounded towards the future satisfy
+\code{ends_with()}. Equality comparisons remain unchanged under \code{strict = TRUE}.
 }
 \examples{
 period1 <- c(1500, 1900)
@@ -121,6 +127,9 @@ ends_before_start_of(
   interval(1200, 1100, "BCE"),
   interval(1000, 900, "BCE")
 )
+
+# Shared unbounded bounds compare equal
+starts_with(before(1000), before(1200))
 }
 \references{
 \insertAllCited{}

@@ -396,3 +396,266 @@ test_that("relation functions vectorise backwards-era intervals", {
     c(FALSE, TRUE, FALSE)
   )
 })
+
+# Unbounded intervals ------------------------------------------------------
+
+unbounded_numeric_cases <- list(
+  eternity_eternity = list(
+    x = interval(-Inf, Inf),
+    y = interval(-Inf, Inf),
+    inclusive = c(
+      "begins", "begun_by", "contemporary_with", "ended_by",
+      "ends_after_end_of", "ends_after_start_of", "ends_before_end_of",
+      "ends_during", "ends", "ends_with", "equal_to", "included_in",
+      "includes_end_of", "includes", "includes_start_of", "overlaps_after",
+      "overlaps_before", "starts_after_start_of", "starts_before_end_of",
+      "starts_before_start_of", "starts_during", "starts_with"
+    ),
+    strict = c(
+      "contemporary_with", "ends_after_start_of", "ends_with", "equal_to",
+      "starts_before_end_of", "starts_with"
+    )
+  ),
+  eternity_bounded = list(
+    x = interval(-Inf, Inf),
+    y = interval(10, 20),
+    inclusive = c(
+      "contemporary_with", "ends_after_end_of", "ends_after_start_of",
+      "includes_end_of", "includes", "includes_start_of",
+      "starts_before_end_of", "starts_before_start_of"
+    ),
+    strict = c(
+      "contemporary_with", "ends_after_end_of", "ends_after_start_of",
+      "includes_end_of", "includes", "includes_start_of",
+      "starts_before_end_of", "starts_before_start_of"
+    )
+  ),
+  lower_lower = list(
+    x = interval(-Inf, 10),
+    y = interval(-Inf, 20),
+    inclusive = c(
+      "begins", "contemporary_with", "ends_after_start_of",
+      "ends_before_end_of", "ends_during", "included_in",
+      "includes_start_of", "overlaps_before", "starts_after_start_of",
+      "starts_before_end_of", "starts_before_start_of", "starts_during",
+      "starts_with"
+    ),
+    strict = c(
+      "begins", "contemporary_with", "ends_after_start_of",
+      "ends_before_end_of", "ends_during", "starts_before_end_of",
+      "starts_with"
+    )
+  ),
+  upper_upper = list(
+    x = interval(10, Inf),
+    y = interval(20, Inf),
+    inclusive = c(
+      "contemporary_with", "ended_by", "ends_after_end_of",
+      "ends_after_start_of", "ends_before_end_of", "ends_during",
+      "ends_with", "includes_end_of", "includes", "includes_start_of",
+      "overlaps_before", "starts_before_end_of", "starts_before_start_of"
+    ),
+    strict = c(
+      "contemporary_with", "ended_by", "ends_after_start_of", "ends_with",
+      "includes_start_of", "starts_before_end_of", "starts_before_start_of"
+    )
+  ),
+  opposite_overlap = list(
+    x = interval(-Inf, 20),
+    y = interval(10, Inf),
+    inclusive = c(
+      "contemporary_with", "ends_after_start_of", "ends_before_end_of",
+      "ends_during", "includes_start_of", "overlaps_before",
+      "starts_before_end_of", "starts_before_start_of"
+    ),
+    strict = c(
+      "contemporary_with", "ends_after_start_of", "ends_before_end_of",
+      "ends_during", "includes_start_of", "overlaps_before",
+      "starts_before_end_of", "starts_before_start_of"
+    )
+  ),
+  opposite_touch = list(
+    x = interval(-Inf, 10),
+    y = interval(10, Inf),
+    inclusive = c(
+      "contemporary_with", "ends_after_start_of", "ends_before_end_of",
+      "ends_before_start_of", "ends_during", "includes_start_of", "meets",
+      "overlaps_before", "starts_before_end_of", "starts_before_start_of"
+    ),
+    strict = c(
+      "ends_before_end_of", "meets", "starts_before_end_of",
+      "starts_before_start_of"
+    )
+  ),
+  opposite_disjoint = list(
+    x = interval(-Inf, 0),
+    y = interval(10, Inf),
+    inclusive = c(
+      "ends_before_end_of", "ends_before_start_of", "starts_before_end_of",
+      "starts_before_start_of"
+    ),
+    strict = c(
+      "ends_before_end_of", "ends_before_start_of", "starts_before_end_of",
+      "starts_before_start_of"
+    )
+  )
+)
+
+test_that("relation functions implement complete unbounded numeric matrices", {
+  purrr::walk(unbounded_numeric_cases, function(case) {
+    inclusive <- relation_test_names[evaluate_relation_set(case$x, case$y)]
+    strict <- relation_test_names[
+      evaluate_relation_set(case$x, case$y, strict = TRUE)
+    ]
+
+    expect_setequal(inclusive, case$inclusive)
+    expect_setequal(strict, case$strict)
+  })
+})
+
+test_that("relations preserve shared unbounded-bound semantics", {
+  expect_true(equal_to(eternity(), eternity()))
+  expect_true(equal_to(eternity(), eternity(), strict = TRUE))
+  expect_true(starts_with(before(10), before(20)))
+  expect_true(starts_with(before(10), before(20), strict = TRUE))
+  expect_true(begins(before(10), before(20)))
+  expect_true(begins(before(10), before(20), strict = TRUE))
+  expect_true(included_in(before(10), before(20)))
+  expect_false(included_in(before(10), before(20), strict = TRUE))
+  expect_true(ends_with(after(10), after(20)))
+  expect_true(ends_with(after(10), after(20), strict = TRUE))
+  expect_true(meets(before(10), after(10)))
+  expect_true(meets(before(10), after(10), strict = TRUE))
+  expect_true(contemporary_with(before(10), after(10)))
+  expect_false(contemporary_with(before(10), after(10), strict = TRUE))
+  expect_true(contemporary_with(eternity(), interval(10, 20)))
+  expect_true(contemporary_with(eternity(), interval(10, 20), strict = TRUE))
+})
+
+test_that("relations accept raw unbounded numeric periods", {
+  expect_true(starts_with(c(-Inf, 10), c(-Inf, 20)))
+  expect_true(ends_with(c(10, Inf), c(20, Inf)))
+  expect_true(equal_to(c(-Inf, Inf), c(-Inf, Inf)))
+  expect_true(contemporary_with(c(-Inf, 10), c(10, Inf)))
+  expect_false(contemporary_with(c(-Inf, 10), c(10, Inf), strict = TRUE))
+})
+
+test_that("relations vectorise unbounded numeric periods", {
+  periods_x <- list(c(-Inf, 10), c(-Inf, 0), c(-Inf, Inf))
+  periods_y <- list(c(10, Inf), c(10, Inf), c(10, 20))
+
+  expect_equal(contemporary_with(periods_x, periods_y), c(TRUE, FALSE, TRUE))
+  expect_equal(
+    contemporary_with(periods_x, periods_y, strict = TRUE),
+    c(FALSE, FALSE, TRUE)
+  )
+
+  x <- c(before(10), after(10), eternity())
+  y <- c(before(20), after(20), eternity())
+  expect_equal(starts_with(x, y), c(TRUE, FALSE, TRUE))
+  expect_equal(ends_with(x, y), c(FALSE, TRUE, TRUE))
+  expect_equal(equal_to(x, y), c(FALSE, FALSE, TRUE))
+})
+
+unbounded_backward_pairs <- list(
+  overlapping = list(
+    interval(Inf, 1200, "BCE"),
+    interval(1300, -Inf, "BCE")
+  ),
+  touching = list(
+    interval(Inf, 1100, "BCE"),
+    interval(1100, -Inf, "BCE")
+  ),
+  disjoint = list(
+    interval(Inf, 1200, "BCE"),
+    interval(900, -Inf, "BCE")
+  ),
+  shared_start = list(
+    interval(Inf, 1200, "BCE"),
+    interval(Inf, 1000, "BCE")
+  ),
+  eternity_bounded = list(
+    interval(Inf, -Inf, "BCE"),
+    interval(1200, 1000, "BCE")
+  )
+)
+
+test_that("contemporary_with() compares unbounded BCE intervals", {
+  overlapping <- unbounded_backward_pairs$overlapping
+  touching <- unbounded_backward_pairs$touching
+  disjoint <- unbounded_backward_pairs$disjoint
+
+  expect_true(contemporary_with(overlapping[[1]], overlapping[[2]]))
+  expect_true(contemporary_with(
+    overlapping[[1]], overlapping[[2]], strict = TRUE
+  ))
+  expect_true(contemporary_with(touching[[1]], touching[[2]]))
+  expect_false(contemporary_with(touching[[1]], touching[[2]], strict = TRUE))
+  expect_false(contemporary_with(disjoint[[1]], disjoint[[2]]))
+})
+
+test_that("contemporary_with() compares unbounded BP intervals", {
+  x <- before(1200, "BP")
+  y <- after(1300, "BP")
+
+  expect_true(contemporary_with(x, y))
+  expect_true(contemporary_with(x, y, strict = TRUE))
+})
+
+test_that("contemporary_with() preserves unbounded forward-era comparisons", {
+  x <- before(1000, "CE")
+  y <- after(900, "CE")
+
+  expect_true(contemporary_with(x, y))
+  expect_true(contemporary_with(x, y, strict = TRUE))
+})
+
+test_that("unbounded relations are invariant under era transformation", {
+  purrr::walk(unbounded_backward_pairs, function(pair) {
+    x <- pair[[1]]
+    y <- pair[[2]]
+    x_ce <- transform_test_interval(x, era("CE"))
+    y_ce <- transform_test_interval(y, era("CE"))
+
+    expect_equal(
+      evaluate_relation_set(x, y),
+      evaluate_relation_set(x_ce, y_ce)
+    )
+    expect_equal(
+      evaluate_relation_set(x, y, strict = TRUE),
+      evaluate_relation_set(x_ce, y_ce, strict = TRUE)
+    )
+  })
+})
+
+test_that("equal_to() harmonises unbounded intervals across eras", {
+  purrr::walk(
+    list(before(1200, "BCE"), after(1000, "BCE"), eternity("BCE")),
+    function(x) {
+      y <- transform_test_interval(x, era("CE"))
+
+      expect_true(equal_to(x, y))
+      expect_true(equal_to(y, x))
+      expect_true(equal_to(x, y, strict = TRUE))
+    }
+  )
+})
+
+test_that("starts_with() and ends_with() harmonise unbounded bounds", {
+  earlier <- before(1200, "BCE")
+  later <- after(1000, "BCE")
+
+  expect_true(starts_with(earlier, transform_test_interval(earlier, era("CE"))))
+  expect_true(ends_with(later, transform_test_interval(later, era("CE"))))
+})
+
+test_that("eternity() relations work in backwards eras", {
+  all_time <- eternity("BCE")
+  bounded <- interval(1200, 1000, "BCE")
+
+  expect_true(contemporary_with(all_time, bounded))
+  expect_true(contemporary_with(all_time, bounded, strict = TRUE))
+  expect_true(includes(all_time, bounded))
+  expect_true(includes(all_time, bounded, strict = TRUE))
+  expect_true(equal_to(all_time, transform_test_interval(all_time, era("CE"))))
+})

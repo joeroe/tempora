@@ -13,6 +13,12 @@ utils::globalVariables(c("x", "y"))
 #' right-hand boundary transformed to the era of the left-hand boundary if
 #' necessary. This accounts for backwards-counted eras such as BCE and BP.
 #'
+#' Relations are also defined for unbounded intervals by applying the same
+#' endpoint formulas to infinite bounds. Consequently, shared unbounded bounds
+#' compare equal: two intervals unbounded towards the past satisfy
+#' `starts_with()`, and two intervals unbounded towards the future satisfy
+#' `ends_with()`. Equality comparisons remain unchanged under `strict = TRUE`.
+#'
 #' @param x,y Pair(s) of periods to test the relation between. Can be
 #'   [interval()] objects, two-element numeric vectors, or lists of two-element
 #'   numeric vectors.
@@ -48,6 +54,9 @@ utils::globalVariables(c("x", "y"))
 #'   interval(1200, 1100, "BCE"),
 #'   interval(1000, 900, "BCE")
 #' )
+#'
+#' # Shared unbounded bounds compare equal
+#' starts_with(before(1000), before(1200))
 NULL
 
 # Relation definitions ---------------------------------------------------------
