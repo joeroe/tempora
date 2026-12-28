@@ -87,8 +87,9 @@ equal_to(x, y, strict = FALSE)
 \code{\link[=interval]{interval()}} objects, two-element numeric vectors, or lists of two-element
 numeric vectors.}
 
-\item{strict}{By default, comparison is inclusive (i.e. using \code{<=} and \code{>=}).
-Use \code{strict = TRUE} for strict comparison (i.e. using \code{<} and \code{>}).}
+\item{strict}{By default, ordering comparison is inclusive (i.e. using \code{<=}
+and \code{>=}). Use \code{strict = TRUE} for strict comparison (i.e. using \code{<} and
+\code{>}). Equality comparisons are unchanged by this argument.}
 }
 \value{
 Logical vector the same length as \code{x} and \code{y}.
@@ -96,6 +97,11 @@ Logical vector the same length as \code{x} and \code{y}.
 \description{
 These functions test for the logical relation between two periods according
 to Levy's typology \insertCite{LevyEtAl2021,Levy2025}{tempora}.
+}
+\details{
+Boundaries in \code{\link[era:yr]{era::yr()}} vectors are compared chronologically, with the
+right-hand boundary transformed to the era of the left-hand boundary if
+necessary. This accounts for backwards-counted eras such as BCE and BP.
 }
 \examples{
 period1 <- c(1500, 1900)
@@ -109,6 +115,12 @@ contemporary_with(period1, period3)
 
 # Strict relations
 contemporary_with(period1, period3, strict = TRUE)
+
+# Chronological comparison in backwards-counted eras
+ends_before_start_of(
+  interval(1200, 1100, "BCE"),
+  interval(1000, 900, "BCE")
+)
 }
 \references{
 \insertAllCited{}

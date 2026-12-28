@@ -115,20 +115,63 @@ evaluate_predicate <- function(predicate, x, y, strict = FALSE) {
     lhs_val <- evaluate_boundary(lhs_calls[[i]], x, y)
     rhs_val <- evaluate_boundary(rhs_calls[[i]], x, y)
 
-    # Get operator symbol and evaluate to function
+    # Get operator symbol
     op_symbol <- ops[[i]]
     if (isTRUE(strict)) {
       # Rewrite to strict version
       op_symbol <- rewrite_to_strict(op_symbol)
     }
-    op <- eval(op_symbol)
 
     # Apply operator - returns vector of logical values
-    op(lhs_val, rhs_val)
+    compare_boundaries(lhs_val, rhs_val, op_symbol)
   })
 
   # AND all predicates together element-wise
   Reduce(`&`, all_results)
+}
+
+#' @noRd
+#' @keywords internal
+compare_boundaries <- function(x, y, op) {
+  supported_operators <- c("<", "<=", ">", ">=", "==", "!=")
+  operator <- if (rlang::is_symbol(op)) rlang::as_string(op) else ""
+  if (!operator %in% supported_operators) {
+    rlang::abort(
+      c(
+        "Unsupported boundary comparison operator.",
+        x = sprintf("Got `%s`.", paste(deparse(op), collapse = ""))
+      ),
+      class = "tempora_invalid_argument"
+    )
+  }
+
+  comparison <- get(operator, envir = baseenv(), mode = "function")
+  x_is_era <- inherits(x, "era_yr")
+  y_is_era <- inherits(y, "era_yr")
+  if (x_is_era != y_is_era) {
+    rlang::abort(
+      "Boundaries must both be numeric or both be `era::yr()` vectors.",
+      class = "tempora_invalid_argument"
+    )
+  }
+  if (!x_is_era) {
+    return(comparison(x, y))
+  }
+
+  if (operator %in% c("==", "!=")) {
+    recycled <- vctrs::vec_recycle_common(x, y)
+    x <- recycled[[1]]
+    y <- era::yr_transform(recycled[[2]], era::yr_era(x))
+    return(comparison(x, y))
+  }
+
+  switch(
+    operator,
+    `<` = era::yr_earlier_than(x, y),
+    `<=` = era::yr_not_later_than(x, y),
+    `>` = era::yr_later_than(x, y),
+    `>=` = era::yr_not_earlier_than(x, y)
+  )
 }
 
 #' @noRd

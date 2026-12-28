@@ -9,11 +9,16 @@ utils::globalVariables(c("x", "y"))
 #' These functions test for the logical relation between two periods according
 #' to Levy's typology \insertCite{LevyEtAl2021,Levy2025}{tempora}.
 #'
+#' Boundaries in [era::yr()] vectors are compared chronologically, with the
+#' right-hand boundary transformed to the era of the left-hand boundary if
+#' necessary. This accounts for backwards-counted eras such as BCE and BP.
+#'
 #' @param x,y Pair(s) of periods to test the relation between. Can be
 #'   [interval()] objects, two-element numeric vectors, or lists of two-element
 #'   numeric vectors.
-#' @param strict By default, comparison is inclusive (i.e. using `<=` and `>=`).
-#'   Use `strict = TRUE` for strict comparison (i.e. using `<` and `>`).
+#' @param strict By default, ordering comparison is inclusive (i.e. using `<=`
+#'   and `>=`). Use `strict = TRUE` for strict comparison (i.e. using `<` and
+#'   `>`). Equality comparisons are unchanged by this argument.
 #'
 #' @return
 #' Logical vector the same length as `x` and `y`.
@@ -37,6 +42,12 @@ utils::globalVariables(c("x", "y"))
 #'
 #' # Strict relations
 #' contemporary_with(period1, period3, strict = TRUE)
+#'
+#' # Chronological comparison in backwards-counted eras
+#' ends_before_start_of(
+#'   interval(1200, 1100, "BCE"),
+#'   interval(1000, 900, "BCE")
+#' )
 NULL
 
 # Relation definitions ---------------------------------------------------------

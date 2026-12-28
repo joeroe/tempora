@@ -287,3 +287,112 @@ test_that("relations functions work with tempora_interval_era_yr", {
   expect_true(contemporary_with(x, y))
   expect_true(overlaps_before(x, y))
 })
+
+# Era-aware comparison --------------------------------------------------------
+
+relation_test_names <- relation_names()
+
+evaluate_relation_set <- function(x, y, strict = FALSE) {
+  result <- purrr::map_lgl(relation_test_names, function(name) {
+    relation_function <- get(name, envir = asNamespace("tempora"))
+    relation_function(x, y, strict = strict)
+  })
+  names(result) <- relation_test_names
+  result
+}
+
+transform_test_interval <- function(x, era) {
+  tempora::interval(
+    era::yr_transform(tempora::intv_start(x), era),
+    era::yr_transform(tempora::intv_end(x), era)
+  )
+}
+
+backward_era_relation_pairs <- list(
+  disjoint = list(
+    interval(1200, 1100, "BCE"),
+    interval(1000, 900, "BCE")
+  ),
+  touching = list(
+    interval(1200, 1100, "BCE"),
+    interval(1100, 1000, "BCE")
+  ),
+  overlapping = list(
+    interval(1200, 1000, "BCE"),
+    interval(1100, 900, "BCE")
+  ),
+  contained = list(
+    interval(1200, 900, "BCE"),
+    interval(1100, 1000, "BCE")
+  )
+)
+
+test_that("ends_before_start_of() compares BCE intervals chronologically", {
+  x <- interval(1200, 1100, "BCE")
+  y <- interval(1000, 900, "BCE")
+
+  expect_true(ends_before_start_of(x, y))
+  expect_true(ends_before_start_of(x, y, strict = TRUE))
+  expect_true(starts_after_end_of(y, x))
+  expect_false(contemporary_with(x, y))
+})
+
+test_that("ends_before_start_of() compares BP intervals chronologically", {
+  x <- interval(1200, 1100, "BP")
+  y <- interval(1000, 900, "BP")
+
+  expect_true(ends_before_start_of(x, y))
+  expect_true(ends_before_start_of(x, y, strict = TRUE))
+  expect_true(starts_after_end_of(y, x))
+  expect_false(contemporary_with(x, y))
+})
+
+test_that("ends_before_start_of() preserves forward-era comparisons", {
+  x <- interval(900, 1000, "CE")
+  y <- interval(1100, 1200, "CE")
+
+  expect_true(ends_before_start_of(x, y))
+  expect_true(ends_before_start_of(x, y, strict = TRUE))
+  expect_false(contemporary_with(x, y))
+})
+
+test_that("relation functions are invariant under era transformation", {
+  purrr::walk(backward_era_relation_pairs, function(pair) {
+    x <- pair[[1]]
+    y <- pair[[2]]
+    x_ce <- transform_test_interval(x, era("CE"))
+    y_ce <- transform_test_interval(y, era("CE"))
+
+    expect_equal(
+      evaluate_relation_set(x, y),
+      evaluate_relation_set(x_ce, y_ce)
+    )
+    expect_equal(
+      evaluate_relation_set(x, y, strict = TRUE),
+      evaluate_relation_set(x_ce, y_ce, strict = TRUE)
+    )
+  })
+})
+
+test_that("equal_to() harmonises eras before comparing boundaries", {
+  x <- interval(1200, 1000, "BCE")
+  y <- transform_test_interval(x, era("CE"))
+
+  expect_true(equal_to(x, y))
+  expect_true(equal_to(y, x))
+  expect_true(equal_to(x, y, strict = TRUE))
+  expect_true(starts_with(x, y))
+  expect_true(ends_with(x, y))
+})
+
+test_that("relation functions vectorise backwards-era intervals", {
+  x <- interval(c(1200, 1200, 1000), c(1100, 1000, 900), "BCE")
+  y <- interval(c(1000, 1100, 900), c(900, 1000, 800), "BCE")
+
+  expect_equal(ends_before_start_of(x, y), c(TRUE, FALSE, TRUE))
+  expect_equal(contemporary_with(x, y), c(FALSE, TRUE, TRUE))
+  expect_equal(
+    contemporary_with(x, y, strict = TRUE),
+    c(FALSE, TRUE, FALSE)
+  )
+})
